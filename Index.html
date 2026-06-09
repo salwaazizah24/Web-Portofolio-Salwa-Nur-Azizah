@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTFOLIO | Salwa Nur Azizah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lightPink: '#ffb3d1',   // Pink muda murni (Solid)
+                        lightBlue: '#9bdfff',   // Biru muda pastel (Solid)
+                        textDark: '#1e293b',    // Teks gelap kontras tinggi
+                        textMuted: '#64748b',    // Teks abu-abu lembut
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Segoe UI', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'] // Font display modern untuk Judul
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Outfit (Display) & Plus Jakarta Sans (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Desain Latar Belakang Tanpa Putih: Bergerak Dinamis (Lava Mesh Gradient) */
+        .aesthetic-bg {
+            background: linear-gradient(-45deg, #ffb3d1, #a3e2ff, #ffc7de, #9bdfff);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Pola grid transparan estetik di atas gradasi background */
+        .bg-grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.25) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Efek hover solid untuk elemen kartu */
+        .solid-pink-border:hover {
+            border-color: #ffb3d1 !important;
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(255, 179, 209, 0.4);
+        }
+        .solid-blue-border:hover {
+            border-color: #9bdfff !important;
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(155, 223, 255, 0.5);
+        }
+
+        /* Animasi foto avatar di tengah halaman */
+        .morphing-avatar {
+            animation: morph 10s ease-in-out infinite;
+        }
+        @keyframes morph {
+            0% { border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%; }
+            50% { border-radius: 60% 40% 40% 60% / 60% 60% 40% 40%; }
+            100% { border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%; }
+        }
+
+        /* Animasi halus melayang lambat untuk gelembung background */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-30px) scale(1.08); }
+        }
+        .animate-float-1 {
+            animation: floatSlow 14s ease-in-out infinite;
+        }
+        .animate-float-2 {
+            animation: floatSlow 18s ease-in-out infinite 2s;
+        }
+    </style>
+</head>
+<body class="aesthetic-bg text-textDark min-h-screen selection:bg-lightPink selection:text-textDark font-sans">
+
+    <!-- Grid halus di latar belakang -->
+    <div class="bg-grid-overlay"></div>
+
+    <!-- DEKORASI BACKGROUND GELEMBUNG -->
+    <div class="absolute top-[10%] left-[-10%] w-[450px] h-[450px] rounded-full bg-[#9bdfff] opacity-40 blur-[120px] pointer-events-none z-0 animate-float-1"></div>
+    <div class="absolute top-[40%] right-[-10%] w-[500px] h-[500px] rounded-full bg-[#ffb3d1] opacity-35 blur-[130px] pointer-events-none z-0 animate-float-2"></div>
+    <div class="absolute bottom-[10%] left-[10%] w-[400px] h-[400px] rounded-full bg-[#9bdfff] opacity-35 blur-[110px] pointer-events-none z-0 animate-float-1"></div>
+
+    <!-- Navigasi Desktop -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white/40 backdrop-blur-xl border-b border-white/20 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-lightPink flex items-center justify-center font-black text-textDark shadow-md shadow-lightPink/20 font-display text-lg">S</div>
+                <span class="text-xl font-black tracking-tight text-textDark font-display">SALWA.</span>
+            </div>
+            
+            <!-- Menu Desktop -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-bold hover:text-lightPink transition-colors">Home</a>
+                <a href="#identity" class="text-sm font-bold hover:text-lightBlue transition-colors">Identity</a>
+                <a href="#all-assignments" class="text-sm font-bold hover:text-lightPink transition-colors">All Assignments</a>
+                <a href="#contact-person" class="text-sm font-bold hover:text-lightBlue transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Navigasi Mobile -->
+    <div class="md:hidden fixed bottom-6 left-6 right-6 z-50 bg-white/60 backdrop-blur-xl border border-white/20 rounded-3xl py-3 px-6 shadow-xl flex justify-around items-center">
+        <a href="#home" class="flex flex-col items-center text-[10px] font-bold gap-1 text-textMuted hover:text-lightPink transition-colors"><i data-lucide="home" class="w-5 h-5"></i>Home</a>
+        <a href="#identity" class="flex flex-col items-center text-[10px] font-bold gap-1 text-textMuted hover:text-lightBlue transition-colors"><i data-lucide="user" class="w-5 h-5"></i>Identity</a>
+        <a href="#all-assignments" class="flex flex-col items-center text-[10px] font-bold gap-1 text-textMuted hover:text-lightPink transition-colors"><i data-lucide="folder-kanban" class="w-5 h-5"></i>Assignments</a>
+        <a href="#contact-person" class="flex flex-col items-center text-[10px] font-bold gap-1 text-textMuted hover:text-lightBlue transition-colors"><i data-lucide="share-2" class="w-5 h-5"></i>Contact</a>
+    </div>
+
+    <!-- AREA KONTEN UTAMA -->
+    <main class="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-24 space-y-32">
+
+        <!-- Beranda (Centered Hero) -->
+        <section id="home" class="min-h-[65vh] flex flex-col justify-center items-center text-center space-y-8">
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-lightBlue rounded-full blur-xl opacity-60 group-hover:opacity-100 transition duration-1000"></div>
+                <div class="morphing-avatar relative w-48 h-48 bg-lightBlue border-4 border-white flex items-center justify-center text-6xl shadow-xl">
+                    <!-- Frame Foto Melayang di Tengah Atas (Solid Light Blue) -->
+<div class="relative group">
+    <div class="absolute -inset-1 bg-lightBlue rounded-full blur-xl opacity-60 group-hover:opacity-100 transition duration-1000"></div>
+    <!-- Ganti emoji bintang dengan tag img di bawah ini -->
+    <img src="salwa.jpg.jpg" alt="Salwa Nur Azizah" class="morphing-avatar relative w-48 h-48 object-cover border-4 border-white shadow-xl">
+</div>
+                </div>
+            </div>
+
+            <div class="max-w-3xl space-y-6">
+                <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/70 border border-white/40 backdrop-blur-md shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-lightPink animate-pulse"></span>
+                    <span class="text-xs font-black tracking-widest uppercase text-textDark font-display">Pendidikan Teknologi Informasi · Unila</span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-tight text-textDark font-display">
+                    Halo, Saya <br>
+                    <span class="text-white drop-shadow-[0_2px_10px_rgba(255,179,209,0.8)]">Salwa Nur Azizah</span>
+                </h1>
+                <p class="text-slate-700 text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-semibold">
+                    Selamat datang di ruang dokumentasi perkuliahan saya. Di sini adalah tempat saya membagikan seluruh perkembangan tugas, latihan, serta pemahaman materi perkuliahan saya secara terstruktur.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="bg-white/70 backdrop-blur-md border border-white/40 px-5 py-3 rounded-2xl flex items-center gap-3 shadow-sm">
+                    <i data-lucide="fingerprint" class="text-lightPink w-5 h-5"></i>
+                    <span class="font-bold text-sm text-textDark font-display tracking-wide">NPM 2513025011</span>
+                </div>
+                <div class="bg-white/70 backdrop-blur-md border border-white/40 px-5 py-3 rounded-2xl flex items-center gap-3 shadow-sm">
+                    <i data-lucide="graduation-cap" class="text-lightBlue w-5 h-5"></i>
+                    <span class="font-bold text-sm text-textDark font-display tracking-wide">Angkatan 2025</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Identity (Diperbanyak dan Diperluas) -->
+        <section id="identity" class="scroll-mt-24 space-y-12">
+            <div class="text-center space-y-2">
+                <span class="px-4 py-1.5 bg-lightPink/20 text-textDark border border-lightPink/30 rounded-full text-xs font-bold uppercase tracking-wider font-display">Profil Diri</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight text-textDark font-display">Identity Akademis</h2>
+            </div>
+
+            <!-- Grid Kartu Informasi Akademis Lengkap -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                
+                <!-- Kartu Utama Program Studi -->
+                <div class="bg-white/75 backdrop-blur-md border-2 border-white/60 p-6 rounded-3xl space-y-3 hover:border-lightBlue/50 transition-all duration-300 shadow-sm relative overflow-hidden group col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-lightBlue/20 text-textDark flex items-center justify-center">
+                            <i data-lucide="user" class="w-5 h-5 text-textDark"></i>
+                        </div>
+                        <span class="text-xs font-black text-lightBlue uppercase font-display tracking-widest bg-slate-800 text-white px-3 py-1 rounded-md">Mahasiswa Aktif</span>
+                    </div>
+                    <h3 class="text-xl font-black text-textDark font-display">S1 Pendidikan Teknologi Informasi</h3>
+                    <p class="text-slate-700 text-sm leading-relaxed font-semibold">
+                        Saat ini saya aktif menimba ilmu di program studi S1 Pendidikan Teknologi Informasi, Jurusan Pendidikan MIPA, Fakultas Keguruan dan Ilmu Pendidikan, Universitas Lampung. Fokus utama saya adalah mengembangkan kapasitas diri di bidang integrasi teknologi, media pembelajaran digital, serta pemrograman dasar komputer guna mempersiapkan masa depan yang adaptif.
+                    </p>
+                </div>
+
+                <!-- Detail Tambahan 1: Jalur Masuk & Pembimbing -->
+                <div class="bg-white/75 backdrop-blur-md border border-white/40 p-6 rounded-3xl space-y-3 hover:border-lightPink/50 transition-all duration-300 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-lightPink/20 text-textDark flex items-center justify-center">
+                            <i data-lucide="award" class="w-4 h-4 text-textDark"></i>
+                        </div>
+                        <h4 class="font-black text-sm tracking-wide font-display text-textDark">Status & Administrasi</h4>
+                    </div>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-700">
+                        <li class="flex justify-between border-b border-slate-200/50 pb-1"><span>Jalur Masuk:</span> <span class="font-bold text-textDark">SNBP</span></li>
+                        <li class="flex justify-between border-b border-slate-200/50 pb-1"><span>Dosen PA:</span> <span class="font-bold text-textDark"> DR.PRAMUDIYANTI, S.Si., M.Si </span></li>
+                        <li class="flex justify-between"><span>Semester Saat Ini:</span> <span class="font-bold text-textDark">SEMESTER 2 (2026)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Detail Tambahan 2: Target Kompetensi -->
+                <div class="bg-white/75 backdrop-blur-md border border-white/40 p-6 rounded-3xl space-y-3 hover:border-lightBlue/50 transition-all duration-300 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-lightBlue/20 text-textDark flex items-center justify-center">
+                            <i data-lucide="target" class="w-4 h-4 text-textDark"></i>
+                        </div>
+                        <h4 class="font-black text-sm tracking-wide font-display text-textDark">Fokus & Kompetensi</h4>
+                    </div>
+                    <p class="text-slate-700 text-xs leading-relaxed font-semibold">
+                        Mempelajari desain algoritma, pengembangan sistem informasi pendidikan, arsitektur jaringan komputer, serta perancangan platform e-learning interaktif untuk mendukung digitalisasi dunia pendidikan di Indonesia.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bagian All Assignments -->
+        <section id="all-assignments" class="scroll-mt-24 space-y-12">
+            <div class="text-center space-y-2">
+                <span class="px-4 py-1.5 bg-lightBlue/20 text-textDark border border-lightBlue/30 rounded-full text-xs font-bold uppercase tracking-wider font-display">Portofolio</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight text-textDark font-display">All Assignments</h2>
+                <p class="text-slate-700 text-sm max-w-md mx-auto font-semibold">Pilih tab di bawah untuk menyaring tugas-tugas yang ingin Anda periksa atau edit.</p>
+            </div>
+
+            <!-- Tab Filter Kategori Sejajar Rapi -->
+            <div class="flex flex-row flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto px-4">
+                <button onclick="filterTasks('semua')" id="btn-semua" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 bg-lightPink text-textDark shadow-sm font-display tracking-wide whitespace-nowrap">Semua Kategori</button>
+                <button onclick="filterTasks('pilihan-ganda')" id="btn-pilihan-ganda" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 bg-white/50 text-textMuted border border-white/30 hover:border-white/60 hover:text-textDark shadow-sm font-display tracking-wide whitespace-nowrap">Soal Pilihan Ganda</button>
+                <button onclick="filterTasks('kuis-video')" id="btn-kuis-video" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 bg-white/50 text-textMuted border border-white/30 hover:border-white/60 hover:text-textDark shadow-sm font-display tracking-wide whitespace-nowrap">Kuis Video Penjelasan</button>
+                <button onclick="filterTasks('latihan-pertemuan')" id="btn-latihan-pertemuan" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 bg-white/50 text-textMuted border border-white/30 hover:border-white/60 hover:text-textDark shadow-sm font-display tracking-wide whitespace-nowrap">Latihan Pertemuan</button>
+            </div>
+
+            <!-- Grid Konten Tugas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+ <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="pilihan-ganda">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightPink/20 text-textDark border border-lightPink/30 rounded-full font-display">Soal PG 1</span>
+                            <i data-lucide="clipboard-list" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Tugas PG 1 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Sejarah Grafika Komputer</p>
+                    </div>
+                    <div class="pt-6 flex flex-wrap gap-4 items-center border-t border-slate-100 mt-4">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSewGgebFYcmX8o1gcSrzKJtIpvcgB1UH5CeS1kO6S8e1qU6Kw/viewform?usp=header" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-lightPink hover:underline">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>Buka Tugas
+                        </a>
+                        <a href="https://youtu.be/G0-lbTEwDjk?si=xq-dveBxjuGGO_tS" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-lightPink hover:underline">
+                            <i data-lucide="video" class="w-4 h-4"></i>Video Penjelasan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="pilihan-ganda">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightPink/20 text-textDark border border-lightPink/30 rounded-full font-display">Soal PG 2</span>
+                            <i data-lucide="clipboard-list" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Tugas PG 2 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Sistem Grafika Komputer</p>
+                    </div>
+                    <div class="pt-6 flex flex-wrap gap-4 items-center border-t border-slate-100 mt-4">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6wmU3r-WLo90sP75gjK7PRjQGCfzX8yTY5rGxGuGFV3dgaQ/viewform?usp=header" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-lightPink hover:underline">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>Buka Tugas
+                        </a>
+                        <a href="https://youtu.be/9_Mmwmw5VrA?si=JiG5lKegSRS-8piU" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-lightPink hover:underline">
+                            <i data-lucide="video" class="w-4 h-4"></i>Video Penjelasan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="pilihan-ganda">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightPink/20 text-textDark border border-lightPink/30 rounded-full font-display">Soal PG 3</span>
+                            <i data-lucide="clipboard-list" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Tugas PG 3 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Algoritma Pembentukan Garis</p>
+                    </div>
+                    <div class="pt-6 flex flex-wrap gap-4 items-center border-t border-slate-100 mt-4">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSclPL4NwRfoWxJEsCWFFDsvfsefnW3XX1Z4A0ulalEhuz9iLw/viewform?usp=header" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-lightPink hover:underline">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>Buka Tugas
+                        </a>
+                        <a href="https://youtu.be/IW6g70tv2SQ?si=lSkGMEGJJ38RmaXo" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-lightPink hover:underline">
+                            <i data-lucide="video" class="w-4 h-4"></i>Video Penjelasan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="pilihan-ganda">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightPink/20 text-textDark border border-lightPink/30 rounded-full font-display">Soal PG 4</span>
+                            <i data-lucide="clipboard-list" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Tugas PG 4 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Algoritma Pembentukan Lingkaran</p>
+                    </div>
+                    <div class="pt-6 flex flex-wrap gap-4 items-center border-t border-slate-100 mt-4">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSc2yDZdgO-RXqCrxLtX9b16kvBTCBjkFPniZgGAAborgHsi1A/viewform?usp=header" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-lightPink hover:underline">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>Buka Tugas
+                        </a>
+                        <a href="https://youtu.be/GKcn0ummedI?si=PIRxqKk6_ckL7w36" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-lightPink hover:underline">
+                            <i data-lucide="video" class="w-4 h-4"></i>Video Penjelasan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="pilihan-ganda">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightPink/20 text-textDark border border-lightPink/30 rounded-full font-display">Soal PG 5</span>
+                            <i data-lucide="clipboard-list" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Tugas PG 5 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Algoritma Pembentukan Kurva</p>
+                    </div>
+                    <div class="pt-6 flex flex-wrap gap-4 items-center border-t border-slate-100 mt-4">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfzv7o2jqD3ep0EWdymELnZAVy8jgKZZolfrR3tSTOvtG1XEw/viewform?usp=header" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-lightPink hover:underline">
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>Buka Tugas
+                        </a>
+                        <a href="https://youtu.be/YHycEnAFPiQ?si=PUI1d_ZXvYay2wDk" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-lightPink hover:underline">
+                            <i data-lucide="video" class="w-4 h-4"></i>Video Penjelasan
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4 KUIS VIDEO PENJELASAN -->
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-blue-border shadow-sm" data-category="kuis-video">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightBlue/20 text-textDark border border-lightBlue/30 rounded-full font-display">Video Kuis 1</span>
+                            <i data-lucide="youtube" class="text-lightBlue w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Video Kuis 1 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Persamaan Misteri</p>
+                    </div>
+                    <div class="pt-6"><a href="https://youtu.be/rDj5VLqCzDY?si=ggu-yUGfDXMsGnN6" class="inline-flex items-center gap-2 text-xs font-bold text-lightBlue hover:underline">Buka Link Video<i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-blue-border shadow-sm" data-category="kuis-video">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightBlue/20 text-textDark border border-lightBlue/30 rounded-full font-display">Video Kuis 1</span>
+                            <i data-lucide="youtube" class="text-lightBlue w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Video Kuis 2 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Transformasi 2 D</p>
+                    </div>
+                    <div class="pt-6"><a href="https://youtu.be/SXjHYtOu98M?si=pS0p04oLG0WUR9xG" class="inline-flex items-center gap-2 text-xs font-bold text-lightBlue hover:underline">Buka Link Video<i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-blue-border shadow-sm" data-category="kuis-video">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightBlue/20 text-textDark border border-lightBlue/30 rounded-full font-display">Video Kuis 3</span>
+                            <i data-lucide="youtube" class="text-lightBlue w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Video Kuis 3 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Algoritma Pemotongan Garis</p>
+                    </div>
+                    <div class="pt-6"><a href="https://youtu.be/4cYwX41DcQs?si=NQNWjbwyrGuplqLH" class="inline-flex items-center gap-2 text-xs font-bold text-lightBlue hover:underline">Buka Link Video<i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-blue-border shadow-sm" data-category="kuis-video">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-lightBlue/20 text-textDark border border-lightBlue/30 rounded-full font-display">Video Kuis 4</span>
+                            <i data-lucide="youtube" class="text-lightBlue w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Video Kuis 4 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold">Algoritma Pemotongan Polygon</p>
+                    </div>
+                    <div class="pt-6"><a href="https://youtu.be/p6xWodvUfdo?si=Dvm39QePvZp8iC3i" class="inline-flex items-center gap-2 text-xs font-bold text-lightBlue hover:underline">Buka Link Video <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <!-- 8 LATIHAN PERTEMUAN -->
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="latihan-pertemuan">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-slate-100 text-slate-500 border border-slate-200 rounded-full font-display">Latihan 1</span>
+                            <i data-lucide="file-text" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Latihan 1 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold"> Tabel Iterasi DDA Line </p>
+                    </div>
+                    <div class="pt-6"><a href="https://docs.google.com/spreadsheets/d/1bkfM9IAV-IVlwQFoT98yuUVlH2hT4AOh/edit?usp=drivesdk&ouid=101426473667304375877&rtpof=true&sd=true" class="inline-flex items-center gap-2 text-xs font-bold text-lightPink hover:underline">Lihat Hasil Latihan <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="latihan-pertemuan">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-slate-100 text-slate-500 border border-slate-200 rounded-full font-display">Latihan 2</span>
+                            <i data-lucide="file-text" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Latihan 2 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold"> Tabel Iterasi BRE CIRC </p>
+                    </div>
+                    <div class="pt-6"><a href="https://docs.google.com/spreadsheets/d/1j-dc5ZhUEi3c_v45y0wdee9IRWGPZj65/edit?usp=drivesdk&ouid=101426473667304375877&rtpof=true&sd=true" class="inline-flex items-center gap-2 text-xs font-bold text-lightPink hover:underline">Lihat Hasil Latihan <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="latihan-pertemuan">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-slate-100 text-slate-500 border border-slate-200 rounded-full font-display"> Latihan 3 </span>
+                            <i data-lucide="file-text" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Latihan 3 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold"> Tabel Iterasi Kurva Bezier </p>
+                    </div>
+                    <div class="pt-6"><a href="https://docs.google.com/spreadsheets/d/1590CbOx93NnNcB0_mUvYsAbwbPCx3HIj/edit?usp=drivesdk&ouid=101426473667304375877&rtpof=true&sd=true" class="inline-flex items-center gap-2 text-xs font-bold text-lightPink hover:underline">Lihat Hasil Latihan <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="latihan-pertemuan">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-slate-100 text-slate-500 border border-slate-200 rounded-full font-display"> Latihan 4 </span>
+                            <i data-lucide="file-text" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Latihan 4 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold"> Transformasi </p>
+                    </div>
+                    <div class="pt-6"><a href="https://docs.google.com/spreadsheets/d/16Wx8YCARefiwyVneIiLrCptg9eSeUICW/edit?usp=drivesdk&ouid=101426473667304375877&rtpof=true&sd=true" class="inline-flex items-center gap-2 text-xs font-bold text-lightPink hover:underline">Lihat Hasil Latihan <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="latihan-pertemuan">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-slate-100 text-slate-500 border border-slate-200 rounded-full font-display">Latihan 5</span>
+                            <i data-lucide="file-text" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Latihan 5 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold"> Latihan Clipping 1 </p>
+                    </div>
+                    <div class="pt-6"><a href="https://drive.google.com/file/d/1G3ErgAoxbGSCFtg8V_Q4b_kjfeGcaGSF/view?usp=drivesdk" class="inline-flex items-center gap-2 text-xs font-bold text-lightPink hover:underline">Lihat Hasil Latihan <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+                <div class="task-item bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-all duration-300 solid-pink-border shadow-sm" data-category="latihan-pertemuan">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-slate-100 text-slate-500 border border-slate-200 rounded-full font-display">Latihan 6</span>
+                            <i data-lucide="file-text" class="text-lightPink w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-textDark font-display"> Latihan 6 </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed font-semibold"> Latihan Clipping 2 </p>
+                    </div>
+                    <div class="pt-6"><a href="https://drive.google.com/file/d/1qlfM17iyTFzueIyJBWyrZoQzMDePCQah/view?usp=drivesdk" class="inline-flex items-center gap-2 text-xs font-bold text-lightPink hover:underline">Lihat Hasil Latihan <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bagian Contact Person -->
+        <section id="contact-person" class="scroll-mt-24 space-y-12">
+            <div class="text-center space-y-2">
+                <span class="px-4 py-1.5 bg-lightPink/20 text-textDark border border-lightPink/30 rounded-full text-xs font-bold uppercase tracking-wider font-display">Hubungi Saya</span>
+                <h2 class="text-3xl md:text-5xl font-black tracking-tight text-textDark font-display">Contact Person</h2>
+                <p class="text-slate-700 text-sm max-w-sm mx-auto font-semibold">Silakan hubungi saya melalui platform di bawah ini.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                <a href="https://Instagram.com/ssslwa___" target="_blank" class="bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col items-center text-center group hover:border-[#e1306c]/40 transition-all duration-300 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-[#e1306c]/10 text-[#e1306c] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></div>
+                    <h4 class="font-bold text-textDark text-base font-display">Instagram</h4>
+                    <p class="text-xs text-textMuted mt-1">@ssslwa___</p>
+                </a>
+                <a href="https://youtube.com/@salwanurazizah6421?si=bOEtGU10qMUQizh6" target="_blank" class="bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col items-center text-center group hover:border-[#ff0000]/40 transition-all duration-300 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-[#ff0000]/10 text-[#ff0000] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="video" class="w-6 h-6"></i></div>
+                    <h4 class="font-bold text-textDark text-base font-display">YouTube</h4>
+                    <p class="text-xs text-textMuted mt-1">salwanurazizah6421</p>
+                </a>
+                <a href="https://wa.me/qr/PXUSLQD37YAAE1" target="_blank" class="bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col items-center text-center group hover:border-[#25d366]/40 transition-all duration-300 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-[#25d366]/10 text-[#25d366] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="phone" class="w-6 h-6"></i></div>
+                    <h4 class="font-bold text-textDark text-base font-display">WhatsApp</h4>
+                    <p class="text-xs text-textMuted mt-1">+62 812 7341 4575</p>
+                </a>
+                <a href="mailto:salwaazizah350@gmail.com" target="_blank" class="bg-white/70 backdrop-blur-md border border-white/40 p-6 rounded-2xl flex flex-col items-center text-center group hover:border-lightBlue/40 transition-all duration-300 shadow-sm">
+                    <div class="w-12 h-12 rounded-full bg-lightBlue/20 text-textDark flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="mail" class="w-6 h-6"></i></div>
+                    <h4 class="font-bold text-textDark text-base font-display">Email</h4>
+                    <p class="text-xs text-textMuted mt-1">salwaazizah350@gmail.com</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SCRIPT UTAMA UNTUK LOGIKA HALAMAN -->
+    <script>
+        lucide.createIcons();
+
+        function filterTasks(category) {
+            const items = document.querySelectorAll('.task-item');
+            const buttons = document.querySelectorAll('.tab-btn');
+
+            items.forEach(item => {
+                if (category === 'semua' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            buttons.forEach(btn => {
+                if (btn.id === `btn-${category}`) {
+                    btn.classList.remove('bg-white/50', 'text-textMuted', 'border', 'border-white/30');
+                    btn.classList.add('bg-lightPink', 'text-textDark');
+                } else {
+                    btn.classList.remove('bg-lightPink', 'text-textDark');
+                    btn.classList.add('bg-white/50', 'text-textMuted', 'border', 'border-white/30');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
